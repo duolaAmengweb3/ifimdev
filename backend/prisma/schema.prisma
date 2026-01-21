@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  password      String
+  nickname      String?
+  walletAddress String   @unique
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  games         Game[]
+}
+
+model Game {
+  id            String     @id @default(cuid())
+  userId        String
+  user          User       @relation(fields: [userId], references: [id])
+
+  // 代币配置
+  tokenName     String
+  ticker        String
+  narrative     String     // JSON string for array
+  initialMcTier String
+
+  // 初始配置
+  devBuyAmount  Float
+  ratWallets    String     // JSON string
+
+  // 实时游戏状态（游戏进行中同步）
+  price         Float?
+  mc            Float?
+  holders       Int?
+  heat          Float?
+  suspicion     Float?
+  devWallet     String?    // JSON string
+  elapsedTime   Int?
+  lastSyncAt    DateTime?
+
+  // 结果数据
+  status        String     @default("PLAYING")
+  initialBnb    Float
+  finalBnb      Float?
+  profit        Float?
+  roi           Float?
+  peakMc        Float?
+  finalMc       Float?
+  peakHolders   Int?
+  finalHolders  Int?
+  peakHeat      Int?
+  peakSuspicion Int?
+  title         String?
+
+  // 日志数据
+  eventLog      String     @default("[]") // JSON string
+  actionLog     String     @default("[]") // JSON string
+  priceHistory  String     @default("[]") // JSON string
+
+  duration      Int?
+  createdAt     DateTime   @default(now())
+  endedAt       DateTime?
+}

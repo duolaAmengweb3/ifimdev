@@ -1,0 +1,277 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 255, 255, 255;
+  --background-rgb: 10, 15, 30;
+  /* Deep Navy */
+  --accent: #ADFF00;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: #0B1120;
+  /* Tailwind slate-950/navy base */
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Texture Layer - Subtle Grid */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.15;
+  background-image: linear-gradient(#334155 1px, transparent 1px),
+    linear-gradient(90deg, #334155 1px, transparent 1px);
+  background-size: 50px 50px;
+  mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Aura Glow - Deep Blue/Purple */
+body::after {
+  content: "";
+  position: fixed;
+  top: -20%;
+  right: -10%;
+  width: 80%;
+  height: 80%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, transparent 60%);
+  /* Sky blue hint */
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Pro Utilities */
+.text-display {
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.font-mono-numbers {
+  font-family: 'JetBrains Mono', monospace;
+  font-feature-settings: "tnum" on, "lnum" on;
+}
+
+/* Glassmorphism - High Visibility */
+.glass {
+  background: rgba(15, 23, 42, 0.6);
+  /* Slate-900 with opacity */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  /* Slate-400/10 */
+}
+
+.glass-panel {
+  background: #1e293b;
+  /* Slate-800 Solid fallback or base */
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  /* Stronger border */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+}
+
+.glass-hover {
+  transition: all 0.2s;
+}
+
+.glass-hover:hover {
+  background: #334155;
+  /* Slate-700 */
+  border-color: rgba(148, 163, 184, 0.4);
+}
+
+/* Neon Effects */
+.glow-text-primary {
+  text-shadow: 0 0 10px rgba(173, 255, 0, 0.3);
+  /* Subtler glow for readability */
+}
+
+/* Card Interaction */
+.card-interaction {
+  transition: all 0.2s ease-out;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #1e293b;
+  /* Solid background for visibility */
+}
+
+.card-interaction:hover {
+  transform: translateY(-4px);
+  border-color: #ADFF00;
+  /* Neon border on hover */
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+}
+
+/* Button styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  /* Slightly squarer for 'Fintech' feel */
+  font-weight: 600;
+  transition: all 0.2s;
+  letter-spacing: 0.01em;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: #ADFF00;
+  color: #020617;
+  /* Slate-950 text */
+}
+
+.btn-primary:hover {
+  background-color: #bef264;
+  /* Lime-300 */
+  box-shadow: 0 4px 12px rgba(173, 255, 0, 0.3);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: #94a3b8;
+  /* Slate-400 */
+}
+
+.btn-ghost:hover {
+  color: #f8fafc;
+  /* Slate-50 */
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.btn-outline {
+  border: 1px solid #334155;
+  color: #e2e8f0;
+  background-color: transparent;
+}
+
+.btn-outline:hover {
+  border-color: #ADFF00;
+  color: #ADFF00;
+  background-color: rgba(173, 255, 0, 0.05);
+}
+
+/* Input styles */
+.input-premium {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background-color: #0f172a;
+  /* Slate-900 */
+  border: 1px solid #334155;
+  /* Slate-700 */
+  border-radius: 0.5rem;
+  color: #f8fafc;
+  font-family: 'Inter', sans-serif;
+  /* Readable font */
+  font-size: 0.95rem;
+  /* Larger text */
+  transition: all 0.2s;
+}
+
+.input-premium:focus {
+  outline: none;
+  border-color: #ADFF00;
+  box-shadow: 0 0 0 2px rgba(173, 255, 0, 0.1);
+}
+
+.input-premium::placeholder {
+  color: #475569;
+  /* Slate-600 */
+}
+
+/* Progress bar */
+.progress-track {
+  height: 0.5rem;
+  background-color: #0f172a;
+  border-radius: 9999px;
+  overflow: hidden;
+  border: 1px solid #1e293b;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: #ADFF00;
+  border-radius: 9999px;
+  transition: all 0.5s ease-out;
+}
+
+/* Gradient text */
+.text-gradient {
+  background: linear-gradient(to right, #ffffff, #ADFF00);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Ticker Animation */
+@keyframes ticker {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker-infinite {
+  animation: ticker 40s linear infinite;
+}
+
+/* Thin scrollbar */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 2px;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -1,0 +1,355 @@
+{
+  "events": [
+    {
+      "id": "kol_tiny",
+      "type": "kol_call",
+      "title": "微型 KOL 提及",
+      "description": "一个 1K 粉丝的小博主发推提到了你的币",
+      "probability": 0.18,
+      "minHeat": 20,
+      "maxHeat": 100,
+      "effect": {
+        "heat": 5,
+        "priceMultiplier": 1.02,
+        "holderChange": 2
+      }
+    },
+    {
+      "id": "kol_small",
+      "type": "kol_call",
+      "title": "小 KOL 喊单",
+      "description": "一个 5K 粉丝的 KOL 发推推荐了你的币",
+      "probability": 0.15,
+      "minHeat": 30,
+      "maxHeat": 100,
+      "effect": {
+        "heat": 10,
+        "priceMultiplier": 1.05,
+        "holderChange": 5
+      }
+    },
+    {
+      "id": "kol_medium",
+      "type": "kol_call",
+      "title": "中型 KOL 喊单",
+      "description": "一个 50K 粉丝的 KOL 发推说这是下一个百倍币",
+      "probability": 0.08,
+      "minHeat": 40,
+      "maxHeat": 100,
+      "effect": {
+        "heat": 20,
+        "priceMultiplier": 1.15,
+        "holderChange": 20
+      }
+    },
+    {
+      "id": "kol_big",
+      "type": "kol_call",
+      "title": "大 V 喊单",
+      "description": "一个 500K 粉丝的大 V 转发了你的代币",
+      "probability": 0.03,
+      "minHeat": 60,
+      "maxHeat": 100,
+      "effect": {
+        "heat": 35,
+        "priceMultiplier": 1.3,
+        "holderChange": 50
+      }
+    },
+    {
+      "id": "whale_buy_tiny",
+      "type": "whale_buy",
+      "title": "散户跟单",
+      "description": "几个散户看到涨势开始跟单买入",
+      "probability": 0.2,
+      "minHeat": 20,
+      "maxHeat": 100,
+      "effect": {
+        "heat": 3,
+        "priceMultiplier": 1.01,
+        "holderChange": 3
+      }
+    },
+    {
+      "id": "whale_buy_small",
+      "type": "whale_buy",
+      "title": "小鲸鱼买入",
+      "description": "检测到一个钱包买入了 0.5 BNB",
+      "probability": 0.15,
+      "minHeat": 20,
+      "maxHeat": 100,
+      "effect": {
+        "heat": 5,
+        "priceMultiplier": 1.03,
+        "holderChange": 1
+      }
+    },
+    {
+      "id": "whale_buy_medium",
+      "type": "whale_buy",
+      "title": "鲸鱼买入",
+      "description": "一个聪明钱地址买入了 2 BNB",
+      "probability": 0.08,
+      "minHeat": 35,
+      "maxHeat": 100,
+      "effect": {
+        "heat": 15,
+        "priceMultiplier": 1.1,
+        "holderChange": 3
+      }
+    },
+    {
+      "id": "whale_buy_large",
+      "type": "whale_buy",
+      "title": "巨鲸进场",
+      "description": "巨鲸地址买入了 5 BNB！社区炸了",
+      "probability": 0.04,
+      "minHeat": 50,
+      "maxHeat": 100,
+      "effect": {
+        "heat": 30,
+        "priceMultiplier": 1.25,
+        "holderChange": 10
+      }
+    },
+    {
+      "id": "copy_trade",
+      "type": "whale_buy",
+      "title": "跟单大军",
+      "description": "跟单机器人检测到买入信号，一波跟单资金涌入",
+      "probability": 0.1,
+      "minHeat": 40,
+      "maxHeat": 100,
+      "effect": {
+        "heat": 12,
+        "priceMultiplier": 1.08,
+        "holderChange": 8
+      }
+    },
+    {
+      "id": "smart_money",
+      "type": "whale_buy",
+      "title": "聪明钱进场",
+      "description": "链上检测到聪明钱地址建仓",
+      "probability": 0.06,
+      "minHeat": 35,
+      "maxHeat": 100,
+      "effect": {
+        "heat": 18,
+        "priceMultiplier": 1.12,
+        "holderChange": 5
+      }
+    },
+    {
+      "id": "twitter_trending",
+      "type": "news",
+      "title": "推特热度上升",
+      "description": "代币话题在推特上热度飙升",
+      "probability": 0.08,
+      "minHeat": 45,
+      "maxHeat": 100,
+      "effect": {
+        "heat": 15,
+        "priceMultiplier": 1.06,
+        "holderChange": 12
+      }
+    },
+    {
+      "id": "dexscreener_trending",
+      "type": "news",
+      "title": "DEX Screener 热门",
+      "description": "你的币上了 DEX Screener 热门榜",
+      "probability": 0.06,
+      "minHeat": 50,
+      "maxHeat": 100,
+      "effect": {
+        "heat": 20,
+        "priceMultiplier": 1.1,
+        "holderChange": 15
+      }
+    },
+    {
+      "id": "tg_shill",
+      "type": "news",
+      "title": "电报群传播",
+      "description": "有人在多个电报群分享了你的代币",
+      "probability": 0.12,
+      "minHeat": 25,
+      "maxHeat": 100,
+      "effect": {
+        "heat": 8,
+        "priceMultiplier": 1.03,
+        "holderChange": 6
+      }
+    },
+    {
+      "id": "fomo_wave",
+      "type": "whale_buy",
+      "title": "FOMO 浪潮",
+      "description": "散户看到连续上涨开始 FOMO 进场",
+      "probability": 0.1,
+      "minHeat": 55,
+      "maxHeat": 100,
+      "effect": {
+        "heat": 10,
+        "priceMultiplier": 1.07,
+        "holderChange": 10
+      }
+    },
+    {
+      "id": "whale_sell_small",
+      "type": "whale_sell",
+      "title": "小额抛售",
+      "description": "一个早期持有者卖出了部分仓位",
+      "probability": 0.06,
+      "minHeat": 0,
+      "maxHeat": 70,
+      "effect": {
+        "heat": -5,
+        "priceMultiplier": 0.97,
+        "holderChange": -1
+      }
+    },
+    {
+      "id": "whale_sell_medium",
+      "type": "whale_sell",
+      "title": "大额抛售",
+      "description": "一个大户抛售了相当数量的代币",
+      "probability": 0.04,
+      "minHeat": 0,
+      "maxHeat": 50,
+      "effect": {
+        "heat": -15,
+        "priceMultiplier": 0.9,
+        "holderChange": -5
+      }
+    },
+    {
+      "id": "fud_minor",
+      "type": "fud",
+      "title": "轻微 FUD",
+      "description": "有人在群里说这是个垃圾币",
+      "probability": 0.05,
+      "minHeat": 0,
+      "maxHeat": 80,
+      "effect": {
+        "heat": -6,
+        "suspicion": 3,
+        "priceMultiplier": 0.98
+      }
+    },
+    {
+      "id": "fud_serious",
+      "type": "fud",
+      "title": "严重 FUD",
+      "description": "有人在推特上发帖说这是 Rug 项目",
+      "probability": 0.03,
+      "minHeat": 0,
+      "maxHeat": 60,
+      "effect": {
+        "heat": -18,
+        "suspicion": 10,
+        "priceMultiplier": 0.88,
+        "holderChange": -8
+      }
+    },
+    {
+      "id": "news_positive",
+      "type": "news",
+      "title": "利好消息",
+      "description": "币安创新区上线了一个类似概念的币，板块效应",
+      "probability": 0.07,
+      "minHeat": 30,
+      "maxHeat": 100,
+      "effect": {
+        "heat": 15,
+        "priceMultiplier": 1.08
+      }
+    },
+    {
+      "id": "news_negative",
+      "type": "news",
+      "title": "利空消息",
+      "description": "BNB Chain 出现了大规模黑客攻击事件",
+      "probability": 0.02,
+      "minHeat": 0,
+      "maxHeat": 100,
+      "effect": {
+        "heat": -20,
+        "priceMultiplier": 0.85,
+        "holderChange": -12
+      }
+    },
+    {
+      "id": "rug_alert",
+      "type": "rug_alert",
+      "title": "Rug Alert!",
+      "description": "有人在推特上标记了你的代币为高风险",
+      "probability": 0.02,
+      "minHeat": 0,
+      "maxHeat": 100,
+      "effect": {
+        "heat": -25,
+        "suspicion": 20,
+        "priceMultiplier": 0.75,
+        "holderChange": -15
+      }
+    },
+    {
+      "id": "competition_new",
+      "type": "competition",
+      "title": "竞品出现",
+      "description": "一个类似叙事的新币刚刚 Launch",
+      "probability": 0.04,
+      "minHeat": 30,
+      "maxHeat": 100,
+      "effect": {
+        "heat": -8,
+        "priceMultiplier": 0.96,
+        "holderChange": -3
+      }
+    },
+    {
+      "id": "viral_meme",
+      "type": "news",
+      "title": "Meme 病毒传播",
+      "description": "你的代币 Meme 图在推特上疯传",
+      "probability": 0.05,
+      "minHeat": 45,
+      "maxHeat": 100,
+      "effect": {
+        "heat": 25,
+        "priceMultiplier": 1.18,
+        "holderChange": 25
+      }
+    },
+    {
+      "id": "green_candle",
+      "type": "whale_buy",
+      "title": "连续绿柱",
+      "description": "价格连续上涨，吸引更多关注",
+      "probability": 0.12,
+      "minHeat": 40,
+      "maxHeat": 100,
+      "effect": {
+        "heat": 6,
+        "priceMultiplier": 1.04,
+        "holderChange": 4
+      }
+    },
+    {
+      "id": "diamond_hands",
+      "type": "news",
+      "title": "钻石手社区",
+      "description": "社区展现钻石手精神，无人抛售",
+      "probability": 0.08,
+      "minHeat": 35,
+      "maxHeat": 100,
+      "effect": {
+        "heat": 8,
+        "suspicion": -3,
+        "priceMultiplier": 1.02
+      }
+    }
+  ]
+}
